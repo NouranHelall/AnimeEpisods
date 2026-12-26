@@ -1,0 +1,150 @@
+
+openapi: 3.0.3
+
+info:
+  title: Anime API
+  description: API for managing Anime
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+
+tags:
+  - name: Anime
+    description: Anime management operations
+
+paths:
+
+  /api/anime:
+    get:
+      tags:
+        - Anime
+      operationId: getAllAnime
+      summary: Get all anime
+      responses:
+        '200':
+          description: List of anime
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AnimeResponse'
+
+    post:
+      tags:
+        - Anime
+      operationId: addAnime
+      summary: Add new anime
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnimeRequest'
+      responses:
+        '201':
+          description: Anime created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimeResponse'
+
+  /api/anime/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+
+    get:
+      tags:
+        - Anime
+      operationId: getAnimeById
+      summary: Get anime by ID
+      responses:
+        '200':
+          description: Anime found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimeResponse'
+    
+
+    put:
+      tags:
+        - Anime
+      operationId: updateAnime
+      summary: Update anime
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnimeRequest'
+      responses:
+        '200':
+          description: Anime updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnimeResponse'
+        '404':
+          description: Anime not found
+
+    delete:
+      tags:
+        - Anime
+      operationId: deleteAnime
+      summary: Delete anime
+      responses:
+        '204':
+          description: Anime deleted
+        '404':
+          description: Anime not found
+
+components:
+  schemas:
+
+    AnimeRequest:
+      type: object
+      required:
+        - title
+        - episodes
+      properties:
+        title:
+          type: string
+          example: Naruto
+        episodes:
+          type: integer
+          example: 220
+
+    AnimeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        title:
+          type: string
+          example: Naruto
+        episodes:
+          type: integer
+          example: 220
+
+    ErrorResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+          example: 1
+        title:
+          type: string
+          example: Naruto
+        episodes:
+          type: integer
+          example: 220
